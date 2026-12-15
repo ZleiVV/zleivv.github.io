@@ -10,9 +10,9 @@
   icon: "fas fa-envelope"
   noblank: true # open link in current tab
 
-- type: rss
-  icon: "fas fa-rss"
-  noblank: true
+- type: root-me
+  icon: "fas fa-flag"
+  url: "https://www.root-me.org/ZleiVv?lang=fr#97babde2f40e57f2d94e8252d3e17448"
 # Uncomment and complete the url below to enable more contact options
 #
 # - type: mastodon
