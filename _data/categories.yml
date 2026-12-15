@@ -1,0 +1,24 @@
+# Predefined CTF categories displayed on the Categories page,
+# even before any write-up has been published in them.
+- name: App - Script
+  icon: fas fa-terminal
+- name: App - System
+  icon: fas fa-microchip
+- name: Cracking
+  icon: fas fa-unlock-alt
+- name: Cryptanalysis
+  icon: fas fa-key
+- name: Forensic
+  icon: fas fa-bug
+- name: Programming
+  icon: fas fa-code
+- name: Realist
+  icon: fas fa-server
+- name: Network
+  icon: fas fa-network-wired
+- name: Steganography
+  icon: fas fa-eye-slash
+- name: Web - Client
+  icon: fas fa-laptop-code
+- name: Web - Server
+  icon: fas fa-globe
