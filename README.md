@@ -94,28 +94,46 @@ Currently left empty / work in progress.
 
 ## Adding a New Write-up
 
-1. Create a Markdown file inside [`_posts/`](_posts/) following Jekyll's naming convention:
+A ready-to-use template is available at [`_templates/writeup.md`](_templates/writeup.md).
+
+1. Copy [`_templates/writeup.md`](_templates/writeup.md) into [`_posts/`](_posts/) following Jekyll's naming convention:
 
    ```text
-   _posts/YYYY-MM-DD-challenge-name.md
+   _posts/YYYY-MM-DD-platform-challenge.md
    ```
 
-2. Add the YAML front matter at the top of the file using one of the exact category names from [`_data/categories.yml`](_data/categories.yml):
+2. Fill in the YAML front matter using one of the exact category names from [`_data/categories.yml`](_data/categories.yml) and the platform logo:
 
    ```yaml
    ---
-   title: "Challenge Name"
+   title: "[Root-Me] Network - Challenge Name"
    date: 2026-12-15 12:00:00 +0100
    categories: [Network, Root-Me]
-   tags: [network, linux, wireshark, pcap]
+   tags: [root-me, network, wireshark, pcap]
+   image:
+     path: /assets/post/root-me/icon.svg
+     alt: Root-Me Logo
    ---
    ```
 
+   - The title includes the platform group (`[Root-Me]`, `[HTB]`, `[TryHackMe]`, etc.).
    - The first value in `categories` (`Network`) maps to the top-level category card.
-   - An optional second value (`Root-Me`) automatically creates a collapsible sub-category.
-   - Use lowercase, descriptive `tags` for tools, protocols, and techniques.
+   - An optional second value (`Root-Me`, `Hack The Box`, `TryHackMe`) automatically creates a collapsible sub-category.
+   - Use lowercase, descriptive `tags` for tools, protocols, and techniques (displayed at the bottom of the post).
+   - Available platform logos:
+     - `/assets/post/root-me/icon.svg`
+     - `/assets/post/htb/icon.svg`
+     - `/assets/post/thm/icon.png`
 
-3. Commit and push to `main`. GitHub Actions will automatically build, validate, and deploy the site.
+3. Follow the section structure inside the post:
+   - Short intro summary
+   - `## Challenge Name`
+   - **Goal** (brief explanation of what to find/exploit)
+   - **Tools used**
+   - **Solution** (step-by-step commands and reasoning)
+   - **Flag**
+
+4. Commit and push to `main`. GitHub Actions will automatically build, validate, and deploy the site.
 
 ---
 
