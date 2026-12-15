@@ -28,23 +28,32 @@ This is the introductory Cracking challenge on Root-Me. We are given a 32-bit Li
 
    ```bash
    $ file ch1.bin
-   ch1.bin: ELF 32-bit LSB executable, Intel 80386, ...
+   ch1.bin: ELF 32-bit LSB executable, Intel i386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, for GNU/Linux 2.6.9, not stripped
    ```
 
-   It is a standard 32-bit x86 ELF executable with no packing or protection.
+   ![file ch1.bin output](/assets/post/root-me/cracking-elf-x86-0-protection/file.png)
+
+   It is a standard 32-bit x86 ELF executable, dynamically linked and not stripped, with no packing or protection.
 
 2. **Extract readable strings**
 
-   Since the challenge has no protection, hardcoded passwords stored inside the `.rodata` section often appear in plain text. Using `strings` reveals the interesting entries:
+   Since the challenge has no protection, hardcoded passwords stored inside the `.rodata` section often appear in plain text. Running `strings` reveals the `strcmp` reference and the password sitting right above the challenge messages:
 
    ```bash
    $ strings ch1.bin
    ...
-   123456789
-   Bien joue, vous pouvez valider l'epreuve avec le pass : %s!
-   Dommage, essaye encore...
+   strcmp
    ...
+   123456789
+   #####################################################################
+   ##         Bienvennue dans ce challenge de cracking                ##
+   #####################################################################
+   Veuillez entrer le mot de passe :
+   Bien joue, vous pouvez valider l'epreuve avec le pass : %s!
+   Dommage, essaye encore une fois.
    ```
+
+   ![strings ch1.bin output](/assets/post/root-me/cracking-elf-x86-0-protection/strings.png)
 
    Right next to the success and failure messages sits the string `123456789`.
 
@@ -52,17 +61,15 @@ This is the introductory Cracking challenge on Root-Me. We are given a 32-bit Li
 
 3. **Verify the password**
 
-   Run the binary and test `123456789`:
+   Make the binary executable and test `123456789`:
 
    ```bash
    $ chmod +x ch1.bin
    $ ./ch1.bin
-   password: 123456789
+   Veuillez entrer le mot de passe : 123456789
    Bien joue, vous pouvez valider l'epreuve avec le pass : 123456789!
    ```
 
-<!-- TODO: Replace with your screenshot once uploaded to assets/post/root-me/cracking-elf-x86-0-protection/screenshot.png
-![ELF x86 - 0 protection solution](/assets/post/root-me/cracking-elf-x86-0-protection/screenshot.png)
--->
+   ![Running ch1.bin with the correct password](/assets/post/root-me/cracking-elf-x86-0-protection/verify.png)
 
 **Flag:** `123456789`
