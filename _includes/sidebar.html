@@ -139,6 +139,8 @@
         >
           {% if entry.type == 'root-me' %}
             {% include icons/rootme.svg %}
+          {% elsif entry.type == 'hackthebox' %}
+            {% include icons/hackthebox.svg %}
           {% else %}
             <i class="{{ entry.icon }}"></i>
           {% endif %}

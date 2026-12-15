@@ -17,14 +17,35 @@
 /* Custom sidebar icon styles */
 #sidebar .sidebar-bottom {
   a[aria-label='hackthebox'] {
-    color: #5a9600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    &:hover {
-      color: #7ac700;
+    .htb-icon {
+      width: 1.05rem;
+      height: 1.05rem;
+      display: block;
+
+      .htb-edge {
+        fill: #5a9600;
+        transition: fill 0.2s ease;
+      }
+
+      .htb-face-top {
+        fill: #8c96a6;
+      }
+
+      .htb-face-left {
+        fill: #656f7d;
+      }
+
+      .htb-face-right {
+        fill: #525b68;
+      }
     }
 
-    i {
-      color: inherit;
+    &:hover .htb-icon .htb-edge {
+      fill: #7ac700;
     }
   }
 
@@ -42,19 +63,23 @@
 }
 
 html[data-mode='dark'] #sidebar .sidebar-bottom a[aria-label='hackthebox'] {
-  color: #9fef00;
+  .htb-icon .htb-edge {
+    fill: #9fef00;
+  }
 
-  &:hover {
-    color: #b8ff29;
+  &:hover .htb-icon .htb-edge {
+    fill: #b8ff29;
   }
 }
 
 @media (prefers-color-scheme: dark) {
   html:not([data-mode='light']) #sidebar .sidebar-bottom a[aria-label='hackthebox'] {
-    color: #9fef00;
+    .htb-icon .htb-edge {
+      fill: #9fef00;
+    }
 
-    &:hover {
-      color: #b8ff29;
+    &:hover .htb-icon .htb-edge {
+      fill: #b8ff29;
     }
   }
 }
