@@ -31,10 +31,13 @@ Briefly explain what the challenge asks you to find or exploit.
 
 Explain your methodology step by step and include the commands/output used:
 
-```bash
+```text
 $ tshark -r challenge.pcap -Y ftp
 ```
 
 Describe what you observed and how it leads to the answer.
 
-**Flag:** `FLAG{example_flag}`
+## Flag
+
+> `FLAG{example_flag}`
+{: .prompt-tip }

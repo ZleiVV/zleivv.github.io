@@ -26,7 +26,7 @@ This is the introductory Cracking challenge on Root-Me. We are given a 32-bit Li
 
    Start by checking what kind of file `ch1.bin` is:
 
-   ```bash
+   ```text
    $ file ch1.bin
    ch1.bin: ELF 32-bit LSB executable, Intel i386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, for GNU/Linux 2.6.9, not stripped
    ```
@@ -39,7 +39,7 @@ This is the introductory Cracking challenge on Root-Me. We are given a 32-bit Li
 
    Since the challenge has no protection, hardcoded passwords stored inside the `.rodata` section often appear in plain text. Running `strings` reveals the `strcmp` reference and the password sitting right above the challenge messages:
 
-   ```bash
+   ```text
    $ strings ch1.bin
    ...
    strcmp
@@ -63,7 +63,7 @@ This is the introductory Cracking challenge on Root-Me. We are given a 32-bit Li
 
    Make the binary executable and test `123456789`:
 
-   ```bash
+   ```text
    $ chmod +x ch1.bin
    $ ./ch1.bin
    Veuillez entrer le mot de passe : 123456789
@@ -72,4 +72,7 @@ This is the introductory Cracking challenge on Root-Me. We are given a 32-bit Li
 
    ![Running ch1.bin with the correct password](/assets/post/root-me/cracking-elf-x86-0-protection/verify.png)
 
-**Flag:** `123456789`
+## Flag
+
+> `123456789`
+{: .prompt-tip }
