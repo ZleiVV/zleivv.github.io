@@ -1,0 +1,60 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* Custom sidebar icon styles */
+#sidebar .sidebar-bottom {
+  a[aria-label='hackthebox'] {
+    color: #5a9600;
+
+    &:hover {
+      color: #7ac700;
+    }
+
+    i {
+      color: inherit;
+    }
+  }
+
+  a[aria-label='root-me'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .rootme-icon {
+      width: 1.05rem;
+      height: 1.05rem;
+      display: block;
+    }
+  }
+}
+
+html[data-mode='dark'] #sidebar .sidebar-bottom a[aria-label='hackthebox'] {
+  color: #9fef00;
+
+  &:hover {
+    color: #b8ff29;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode='light']) #sidebar .sidebar-bottom a[aria-label='hackthebox'] {
+    color: #9fef00;
+
+    &:hover {
+      color: #b8ff29;
+    }
+  }
+}
