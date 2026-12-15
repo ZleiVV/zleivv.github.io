@@ -1,43 +1,138 @@
-# Chirpy Starter
+# ZleiVv — CTF Write-ups
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+[![Live Site](https://img.shields.io/badge/site-zleivv.github.io-blue?logo=githubpages)](https://zleivv.github.io)
+[![Theme](https://img.shields.io/badge/theme-Chirpy-informational?logo=jekyll)](https://github.com/cotes2020/jekyll-theme-chirpy)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+A personal repository and static website hosting **CTF (Capture The Flag) write-ups** written in **English**.
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+Built with [Jekyll](https://jekyllrb.com/) and the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme, this site serves as a structured knowledge base documenting solved challenges, methodologies, scripts, and lessons learned across cybersecurity domains.
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
+**Live site:** <https://zleivv.github.io>
 
-```shell
+---
+
+## Purpose
+
+The goal of this project is to keep a clean, searchable, and chronological archive of cybersecurity challenges I have completed (such as [Root-Me](https://www.root-me.org/) and other CTF platforms). Each write-up focuses on explaining:
+
+- The context and objective of the challenge
+- The reconnaissance and analysis steps
+- The tools, commands, and scripts used to solve it
+- Key takeaways and concepts worth remembering
+
+---
+
+## Site Navigation
+
+The site is organized into five main sections in the left sidebar, along with global **Search** in the top bar and a **Theme Switcher** (`Light` / `Dark` / `System`) at the bottom left.
+
+### Home
+The landing page displays the **latest activity** — newly published write-ups in reverse chronological order so recent additions are immediately accessible.
+
+### Categories
+Write-ups are grouped into **11 predefined CTF categories** inspired by Root-Me:
+
+| Category | Description |
+| :--- | :--- |
+| **App - Script** | Shell scripting, sandbox escapes, and scripting-based vulnerabilities |
+| **App - System** | Binary exploitation, memory corruption, and Linux/system security |
+| **Cracking** | Reverse engineering, binary analysis, and patching |
+| **Cryptanalysis** | Classical and modern cryptography, ciphers, hashing, and attacks |
+| **Forensic** | Disk images, memory dumps, logs, and artifact analysis |
+| **Programming** | Algorithmic and automation challenges requiring code |
+| **Realist** | Multi-step, realistic attack scenarios |
+| **Network** | Packet captures (`.pcap`), protocols, traffic analysis, and sniffing |
+| **Steganography** | Hidden data in images, audio, documents, and other media |
+| **Web - Client** | Client-side web vulnerabilities (XSS, CSRF, DOM, JavaScript, etc.) |
+| **Web - Server** | Server-side web vulnerabilities (SQLi, SSRF, LFI/RFI, command injection, etc.) |
+
+> All 11 categories are always displayed on the **Categories** page — even when they currently contain `0 posts`. Once a write-up is published in a category, it automatically turns into a clickable link with an updated post count and optional sub-categories.
+
+### Tags
+While categories define the broad domain of a challenge, **Tags** provide fine-grained technical labels (for example: `linux`, `network`, `wireshark`, `pcap`, `reverse`, `python`, `crypto`, `sqli`, `xss`, etc.). They make it easy to filter and discover related write-ups across different categories.
+
+### Archives
+A chronological **timeline** listing every write-up organized by year and publication date.
+
+### About
+Currently left empty / work in progress.
+
+---
+
+## Features
+
+- **Dark / Light / System mode**: full theme switcher in the bottom-left sidebar dropdown (Chirpy v7.6+)
+- **Theme-aware categories**: custom contrast styling (`var(--heading-color)`) so category titles remain clearly readable in both light and dark modes
+- **Full-text search**: built-in client-side search bar across write-ups
+- **RSS feed & SEO metadata**: generated automatically by Jekyll plugins
+- **Responsive layout**: designed for both desktop and mobile reading
+
+---
+
+## Repository Structure
+
+```text
 .
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+├── _config.yml                      # Site metadata, title, URL, social links, and theme settings
+├── _data/
+│   ├── categories.yml               # Predefined list of the 11 English CTF categories and icons
+│   ├── contact.yml                  # Sidebar social/contact icon links
+│   └── share.yml                    # Share buttons configuration for posts
+├── _layouts/
+│   └── categories.html              # Custom Chirpy layout displaying empty predefined categories cleanly
+├── _posts/                          # Published CTF write-ups (YYYY-MM-DD-title.md)
+├── _tabs/                           # Sidebar navigation pages (categories, tags, archives, about)
+├── assets/                          # Images, avatars, and media referenced by write-ups
+├── .github/workflows/
+│   └── pages-deploy.yml             # CI/CD workflow (Jekyll build, htmlproofer check, GitHub Pages deploy)
+├── Gemfile                          # Ruby dependencies (jekyll-theme-chirpy ~> 7.4)
+└── index.html                       # Home page entry point
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+---
 
-## Usage
+## Adding a New Write-up
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+1. Create a Markdown file inside [`_posts/`](_posts/) following Jekyll's naming convention:
 
-## Contributing
+   ```text
+   _posts/YYYY-MM-DD-challenge-name.md
+   ```
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+2. Add the YAML front matter at the top of the file using one of the exact category names from [`_data/categories.yml`](_data/categories.yml):
+
+   ```yaml
+   ---
+   title: "Challenge Name"
+   date: 2026-12-15 12:00:00 +0100
+   categories: [Network, Root-Me]
+   tags: [network, linux, wireshark, pcap]
+   ---
+   ```
+
+   - The first value in `categories` (`Network`) maps to the top-level category card.
+   - An optional second value (`Root-Me`) automatically creates a collapsible sub-category.
+   - Use lowercase, descriptive `tags` for tools, protocols, and techniques.
+
+3. Commit and push to `main`. GitHub Actions will automatically build, validate, and deploy the site.
+
+---
+
+## Deployment
+
+Deployment is fully automated via GitHub Actions ([`.github/workflows/pages-deploy.yml`](.github/workflows/pages-deploy.yml)):
+
+1. On every push to `main` (ignoring `.gitignore`, `README.md`, and `LICENSE`), the workflow builds the site with `JEKYLL_ENV=production`.
+2. It runs [`html-proofer`](https://github.com/gjtorikian/html-proofer) to catch broken internal links or malformed HTML (empty predefined categories render as plain text instead of links specifically to keep CI passing).
+3. The built artifact is published directly to **GitHub Pages**.
+
+---
+
+## Disclaimer
+
+All write-ups in this repository are published strictly for **educational purposes** and relate to authorized CTF platforms and practice environments.
 
 ## License
 
-This work is published under [MIT][mit] License.
-
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+This repository is licensed under the [MIT License](LICENSE).
