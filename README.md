@@ -14,7 +14,7 @@ Built with [Jekyll](https://jekyllrb.com/) and the [Chirpy](https://github.com/c
 
 ## Purpose
 
-The goal of this project is to keep a clean, searchable, and chronological archive of cybersecurity challenges I have completed (such as [Root-Me](https://www.root-me.org/), [Hack The Box](https://www.hackthebox.com/), [TryHackMe](https://tryhackme.com/), and other CTF platforms), paired with quick-reference tool cheatsheets. Each write-up focuses on explaining:
+The goal of this project is to keep a clean, searchable, and chronological archive of cybersecurity challenges I have completed (such as [Root-Me](https://www.root-me.org/), [Hack The Box](https://www.hackthebox.com/), [TryHackMe](https://tryhackme.com/), and other CTF platforms), paired with dedicated per-tool cheatsheets. Each write-up focuses on explaining:
 
 - The context and objective of the challenge
 - The tools used for analysis and solving
@@ -31,16 +31,14 @@ The site is organized into six main sections in the left sidebar, along with glo
 The landing page displays the **latest activity** — newly published write-ups in reverse chronological order so recent additions are immediately accessible.
 
 ### Categories
-Write-ups are grouped into **14 predefined CTF categories**:
+Write-ups are grouped into **12 predefined CTF categories**:
 
 | Category | Description |
 | :--- | :--- |
-| **Blockchain** | Smart contracts, Solidity, EVM, and Web3 security challenges |
 | **Cryptography** | Classical and modern cryptography, ciphers, hashing, and attacks |
 | **Forensic** | Disk images, memory dumps, logs, and digital artifact analysis |
 | **Hardware** | Embedded systems, firmware, JTAG/UART, and signal analysis |
 | **Misc** | Miscellaneous, logic, scripting, and unconventional CTF challenges |
-| **Mobile** | Android (APK) and iOS reverse engineering and mobile security |
 | **Network** | Packet captures (`.pcap`), protocols, traffic analysis, and sniffing |
 | **OSINT** | Open-source intelligence, geolocation, and public data investigation |
 | **Programming** | Algorithmic and automation challenges requiring code |
@@ -50,7 +48,7 @@ Write-ups are grouped into **14 predefined CTF categories**:
 | **System** | Linux/Windows administration, privileges, and system security |
 | **Web** | Client-side and server-side web vulnerabilities (XSS, SQLi, SSRF, etc.) |
 
-> All 14 categories are always displayed on the **Categories** page — even when they currently contain `0 posts`. Once a write-up is published in a category, it automatically turns into a clickable link with an updated post count and optional sub-categories (such as `Root-Me`, `Hack The Box`, `TryHackMe`).
+> All 12 categories are always displayed on the **Categories** page — even when they currently contain `0 posts`. Once a write-up is published in a category, it automatically turns into a clickable link with an updated post count and optional sub-categories (such as `Root-Me`, `Hack The Box`, `TryHackMe`).
 
 ### Tags
 While categories define the broad domain of a challenge, **Tags** provide fine-grained technical labels (for example: `root-me`, `linux`, `network`, `wireshark`, `pcap`, `elf`, `x86`, `strings`, `reverse-engineering`, `python`, `crypto`, etc.). They are displayed at the bottom of each write-up and make it easy to filter related posts across categories.
@@ -59,13 +57,15 @@ While categories define the broad domain of a challenge, **Tags** provide fine-g
 A chronological **timeline** listing every write-up organized by year and publication date.
 
 ### Cheatsheets
-An interactive **CTF tool reference page** (`/cheatsheets/`) featuring:
-- **Live search bar** to filter tools or specific CLI commands instantly
-- **Domain filter pills** (`Network`, `Web`, `Reverse & Pwn`, `Crypto`, `Forensic & Stego`, `Linux`)
-- **Collapsible tool cards** (`Nmap`, `Wireshark / tshark`, `Netcat / Socat`, `ffuf / Gobuster`, `curl`, `file / strings / checksec`, `objdump / readelf / ltrace / strace`, `GDB / pwndbg`, `Hashcat & John the Ripper`, `OpenSSL & Encoding`, `Binwalk / Foremost`, `ExifTool / Steghide / zsteg`, `Volatility 3`, `Linux System Inspection`)
-- **One-click copy buttons** on every command
+An index page (`/cheatsheets/`) with quick search and domain filters (`Network`, `Web`, `Reverse & Pwn`, `Cryptography`, `Forensic & Stego`, `System`) linking to **one dedicated Markdown page per tool** (`/cheatsheets/<tool>/`).
 
-All cheatsheets are driven by [`_data/cheatsheets.yml`](_data/cheatsheets.yml), making it easy to add new tools or commands without editing HTML.
+Each tool page provides expanded CLI commands inside plain ```` ```text ```` blocks paired with a concise **preview of the expected output**:
+- **Network**: `Nmap`, `Wireshark / tshark`, `Netcat / Socat`
+- **Web**: `ffuf / Gobuster`, `curl`
+- **Reverse & Pwn**: `file / strings / checksec`, `objdump / readelf / ltrace / strace`, `GDB / pwndbg`
+- **Cryptography**: `Hashcat & John the Ripper`, `OpenSSL & Encoding`
+- **Forensic & Stego**: `Binwalk / Foremost`, `ExifTool / Steghide / zsteg`, `Volatility 3`
+- **System**: `Linux System Inspection`
 
 ### About
 Currently left empty / work in progress.
@@ -86,10 +86,10 @@ Currently left empty / work in progress.
 
 ```text
 .
-├── _config.yml                      # Site metadata, title, URL, social links, and theme settings
+├── _cheatsheets/                    # Dedicated Markdown cheatsheet pages (one file per tool)
+├── _config.yml                      # Site metadata, collections (tabs, cheatsheets), and theme settings
 ├── _data/
-│   ├── categories.yml               # Predefined list of the 14 English CTF categories and icons
-│   ├── cheatsheets.yml              # Structured YAML database of CTF tool cheatsheets
+│   ├── categories.yml               # Predefined list of the 12 English CTF categories and icons
 │   ├── contact.yml                  # Sidebar social/contact icon links (GitHub, X, HTB, Root-Me)
 │   └── share.yml                    # Share buttons configuration for posts
 ├── _includes/
@@ -97,13 +97,13 @@ Currently left empty / work in progress.
 │   └── sidebar.html                 # Customized Chirpy sidebar rendering custom SVG icons
 ├── _layouts/
 │   ├── categories.html              # Custom Chirpy layout displaying empty predefined categories cleanly
-│   └── cheatsheets.html             # Interactive Cheatsheets page layout (search, domain filters, copy)
+│   └── cheatsheets.html             # Cheatsheets card-grid index layout with search and domain filters
 ├── _posts/                          # Published CTF write-ups (YYYY-MM-DD-platform-challenge.md)
 ├── _tabs/                           # Sidebar navigation pages (categories, tags, archives, cheatsheets, about)
 ├── _templates/
 │   └── writeup.md                   # Reusable write-up template
 ├── assets/
-│   ├── css/jekyll-theme-chirpy.scss # Custom SCSS overrides (sidebar logos, cheatsheets styling)
+│   ├── css/jekyll-theme-chirpy.scss # Custom SCSS overrides (sidebar logos, cheatsheets index styling)
 │   └── post/                        # Platform logos and per-writeup screenshots
 ├── .github/workflows/
 │   └── pages-deploy.yml             # CI/CD workflow (Jekyll build, htmlproofer check, GitHub Pages deploy)
@@ -158,21 +158,32 @@ A ready-to-use template is available at [`_templates/writeup.md`](_templates/wri
 
 ---
 
-## Adding a New Cheatsheet
+## Adding a New Cheatsheet Page
 
-To add a new tool or command to the **Cheatsheets** page, edit [`_data/cheatsheets.yml`](_data/cheatsheets.yml) and append an entry:
+Create a Markdown file inside [`_cheatsheets/`](_cheatsheets/) (for example `_cheatsheets/sqlmap.md`):
 
-```yaml
-- name: Tool Name
-  domain: Network
-  icon: fas fa-terminal
-  description: Short description of what the tool is used for.
-  commands:
-    - label: What this command does
-      cmd: "tool --flag <TARGET>"
+```markdown
+---
+title: Tool Name
+domain: Web
+icon: fas fa-terminal
+description: Short description displayed on the Cheatsheets index card.
+order: 15
+---
+
+[← Back to Cheatsheets](/cheatsheets/)
+
+## Section Title
+
+Short explanation of what the command does:
+
+```text
+$ tool --flag target
+Sample preview of the output...
+```
 ```
 
-The page will automatically update its domain counters, filter pills, search index, and copy buttons on the next build.
+It will automatically appear on `/cheatsheets/` and be published at `/cheatsheets/<filename>/`.
 
 ---
 

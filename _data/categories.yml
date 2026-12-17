@@ -1,7 +1,5 @@
 # Predefined CTF categories displayed on the Categories page,
 # even before any write-up has been published in them.
-- name: Blockchain
-  icon: fas fa-link
 - name: Cryptography
   icon: fas fa-key
 - name: Forensic
@@ -10,8 +8,6 @@
   icon: fas fa-microchip
 - name: Misc
   icon: fas fa-brain
-- name: Mobile
-  icon: fas fa-mobile-alt
 - name: Network
   icon: fas fa-network-wired
 - name: OSINT
