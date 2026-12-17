@@ -162,7 +162,7 @@ A ready-to-use template is available at [`_templates/writeup.md`](_templates/wri
 
 Create a Markdown file inside [`_cheatsheets/`](_cheatsheets/) (for example `_cheatsheets/sqlmap.md`):
 
-```markdown
+````markdown
 ---
 title: Tool Name
 domain: Web
@@ -181,7 +181,7 @@ Short explanation of what the command does:
 $ tool --flag target
 Sample preview of the output...
 ```
-```
+````
 
 It will automatically appear on `/cheatsheets/` and be published at `/cheatsheets/<filename>/`.
 
