@@ -83,3 +83,203 @@ html[data-mode='dark'] #sidebar .sidebar-bottom a[aria-label='hackthebox'] {
     }
   }
 }
+
+/* Cheatsheets page */
+.cheatsheets-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  i {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--text-muted-color);
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.5rem 0.9rem 0.5rem 2.3rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--main-border-color, var(--categories-border));
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: var(--text-muted-color);
+    }
+
+    &:focus {
+      border-color: var(--link-color);
+    }
+  }
+}
+
+.cheatsheet-action-btn {
+  border: 1px solid var(--main-border-color, var(--categories-border));
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 0.6rem;
+  padding: 0.48rem 0.85rem;
+
+  &:hover {
+    background-color: var(--card-hover-bg);
+    color: var(--heading-color);
+  }
+}
+
+.cheatsheet-pill {
+  border: 1px solid var(--main-border-color, var(--categories-border));
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  .pill-count {
+    opacity: 0.7;
+    margin-left: 0.2rem;
+    font-size: 0.78rem;
+  }
+
+  &:hover {
+    border-color: var(--link-color);
+    color: var(--heading-color);
+  }
+
+  &.active {
+    background-color: var(--link-color);
+    border-color: var(--link-color);
+    color: #fff;
+  }
+}
+
+.cheatsheet-card {
+  border-color: var(--categories-border);
+  background-color: var(--card-bg);
+  border-radius: 0.65rem;
+  overflow: hidden;
+
+  &[open] {
+    .cheatsheet-summary {
+      border-bottom: 1px solid var(--categories-border);
+    }
+
+    .cheatsheet-chevron {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.cheatsheet-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.8rem 1rem;
+  background-color: var(--card-header-bg);
+  border-bottom: 0;
+  user-select: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  .cheatsheet-icon {
+    color: var(--link-color);
+    font-size: 0.95rem;
+  }
+
+  .cheatsheet-title {
+    color: var(--heading-color);
+  }
+
+  .cheatsheet-badge {
+    font-size: 0.72rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--categories-border);
+    color: var(--text-muted-color);
+    background-color: var(--card-bg);
+  }
+
+  .cheatsheet-chevron {
+    transition: transform 0.2s ease;
+    font-size: 0.8rem;
+  }
+}
+
+.cheatsheet-body {
+  padding: 1rem;
+  background-color: var(--card-bg);
+}
+
+.cheatsheet-cmd-row {
+  & + .cheatsheet-cmd-row {
+    margin-top: 0.85rem;
+  }
+}
+
+.cheatsheet-cmd-label {
+  font-size: 0.86rem;
+  color: var(--text-color);
+  margin-bottom: 0.3rem;
+}
+
+.cheatsheet-cmd-box {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-radius: 0.45rem;
+  border: 1px solid var(--categories-border);
+  background-color: var(--highlight-bg-color, var(--card-header-bg));
+  overflow: hidden;
+
+  pre {
+    margin: 0;
+    padding: 0.55rem 2.6rem 0.55rem 0.8rem;
+    overflow-x: auto;
+    flex: 1;
+    background: transparent;
+    border: 0;
+
+    code {
+      color: var(--heading-color);
+      font-size: 0.84rem;
+      background: transparent;
+      padding: 0;
+    }
+  }
+}
+
+.cheatsheet-copy-btn {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--text-muted-color);
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: var(--heading-color);
+    background-color: var(--card-hover-bg);
+  }
+
+  &.copied {
+    color: #28a745;
+  }
+}
+

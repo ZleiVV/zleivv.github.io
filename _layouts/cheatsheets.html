@@ -1,0 +1,198 @@
+---
+layout: page
+# CTF Tool Cheatsheets
+---
+
+{% assign sheets = site.data.cheatsheets | default: empty %}
+{% assign domains = '' | split: '' %}
+{% for sheet in sheets %}
+  {% unless domains contains sheet.domain %}
+    {% assign domains = domains | push: sheet.domain %}
+  {% endunless %}
+{% endfor %}
+
+<div class="cheatsheets-intro text-muted mb-3">
+  Quick-reference CLI commands for CTF challenges. Filter by domain or search for a tool, flag, or command.
+</div>
+
+<div class="cheatsheets-controls mb-4">
+  <div class="cheatsheets-search-row d-flex flex-wrap gap-2 align-items-center mb-3">
+    <div class="cheatsheets-search-box flex-grow-1">
+      <i class="fas fa-search"></i>
+      <input
+        id="cheatsheet-filter"
+        type="search"
+        placeholder="Filter tools or commands (e.g. nmap, pcap, strings, hashcat, suid)..."
+        aria-label="Filter cheatsheets"
+        autocomplete="off"
+      >
+    </div>
+    <button
+      id="cheatsheet-toggle-all"
+      type="button"
+      class="btn btn-sm cheatsheet-action-btn"
+      data-expanded="false"
+    >
+      <i class="fas fa-expand-alt me-1"></i>Expand all
+    </button>
+  </div>
+
+  <div class="cheatsheets-domains d-flex flex-wrap gap-2" role="tablist" aria-label="Filter by domain">
+    <button type="button" class="cheatsheet-pill active" data-domain="all">
+      All <span class="pill-count">{{ sheets | size }}</span>
+    </button>
+    {% for domain in domains %}
+      {% assign domain_count = sheets | where: 'domain', domain | size %}
+      <button type="button" class="cheatsheet-pill" data-domain="{{ domain | downcase | escape }}">
+        {{ domain }} <span class="pill-count">{{ domain_count }}</span>
+      </button>
+    {% endfor %}
+  </div>
+</div>
+
+<div id="cheatsheets-list">
+  {% for sheet in sheets %}
+    <details
+      class="card cheatsheet-card mb-3"
+      data-domain="{{ sheet.domain | downcase | escape }}"
+      data-search="{{ sheet.name | downcase | escape }} {{ sheet.domain | downcase | escape }} {{ sheet.description | downcase | escape }}"
+    >
+      <summary class="card-header cheatsheet-summary d-flex justify-content-between align-items-center">
+        <span class="d-flex align-items-center gap-2">
+          <i class="{{ sheet.icon | default: 'fas fa-terminal' }} fa-fw cheatsheet-icon"></i>
+          <span class="cheatsheet-title fw-medium">{{ sheet.name }}</span>
+          <span class="cheatsheet-badge">{{ sheet.domain }}</span>
+        </span>
+        <span class="d-flex align-items-center gap-2 text-muted small">
+          <span>{{ sheet.commands | size }} cmds</span>
+          <i class="fas fa-chevron-right cheatsheet-chevron"></i>
+        </span>
+      </summary>
+
+      <div class="card-body cheatsheet-body">
+        {% if sheet.description %}
+          <p class="cheatsheet-desc text-muted small mb-3">{{ sheet.description }}</p>
+        {% endif %}
+
+        <div class="cheatsheet-commands">
+          {% for item in sheet.commands %}
+            <div
+              class="cheatsheet-cmd-row"
+              data-cmd-search="{{ item.label | downcase | escape }} {{ item.cmd | downcase | escape }}"
+            >
+              <div class="cheatsheet-cmd-label">{{ item.label }}</div>
+              <div class="cheatsheet-cmd-box">
+                <pre><code>{{ item.cmd | escape }}</code></pre>
+                <button
+                  type="button"
+                  class="cheatsheet-copy-btn"
+                  aria-label="Copy command"
+                  data-copy="{{ item.cmd | escape }}"
+                >
+                  <i class="far fa-clipboard"></i>
+                </button>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </details>
+  {% endfor %}
+</div>
+
+<div id="cheatsheets-empty" class="text-muted text-center py-4 d-none">
+  No matching cheatsheets or commands found.
+</div>
+
+<script>
+  (function () {
+    const input = document.getElementById('cheatsheet-filter');
+    const toggleBtn = document.getElementById('cheatsheet-toggle-all');
+    const pills = Array.from(document.querySelectorAll('.cheatsheet-pill'));
+    const cards = Array.from(document.querySelectorAll('.cheatsheet-card'));
+    const emptyMsg = document.getElementById('cheatsheets-empty');
+
+    let activeDomain = 'all';
+
+    function applyFilter() {
+      const query = (input.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const domainMatch = activeDomain === 'all' || card.dataset.domain === activeDomain;
+        if (!domainMatch) {
+          card.classList.add('d-none');
+          return;
+        }
+
+        const rows = Array.from(card.querySelectorAll('.cheatsheet-cmd-row'));
+        if (!query) {
+          card.classList.remove('d-none');
+          rows.forEach((row) => row.classList.remove('d-none'));
+          visibleCount += 1;
+          return;
+        }
+
+        const headerMatch = (card.dataset.search || '').includes(query);
+        let anyRowMatch = false;
+
+        rows.forEach((row) => {
+          const rowMatch = headerMatch || (row.dataset.cmdSearch || '').includes(query);
+          row.classList.toggle('d-none', !rowMatch);
+          if (rowMatch) anyRowMatch = true;
+        });
+
+        const showCard = headerMatch || anyRowMatch;
+        card.classList.toggle('d-none', !showCard);
+        if (showCard) {
+          card.open = true;
+          visibleCount += 1;
+        }
+      });
+
+      emptyMsg.classList.toggle('d-none', visibleCount > 0);
+    }
+
+    input.addEventListener('input', applyFilter);
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeDomain = pill.dataset.domain;
+        applyFilter();
+      });
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.dataset.expanded === 'true';
+      const nextState = !isExpanded;
+      cards.forEach((card) => {
+        if (!card.classList.contains('d-none')) {
+          card.open = nextState;
+        }
+      });
+      toggleBtn.dataset.expanded = String(nextState);
+      toggleBtn.innerHTML = nextState
+        ? '<i class="fas fa-compress-alt me-1"></i>Collapse all'
+        : '<i class="fas fa-expand-alt me-1"></i>Expand all';
+    });
+
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest('.cheatsheet-copy-btn');
+      if (!btn) return;
+      const text = btn.dataset.copy || '';
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const icon = btn.querySelector('i');
+        if (!icon) return;
+        icon.className = 'fas fa-check';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          icon.className = 'far fa-clipboard';
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  })();
+</script>

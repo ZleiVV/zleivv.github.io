@@ -1,14 +1,14 @@
 ---
-title: "[Root-Me] Cracking - ELF x86 - 0 protection"
+title: "[Root-Me] Reverse - ELF x86 - 0 protection"
 date: 2026-12-15 20:00:00 +0100
-categories: [Cracking, Root-Me]
+categories: [Reverse, Root-Me]
 tags: [root-me, cracking, elf, x86, linux, reverse-engineering, strings]
 image:
   path: /assets/post/root-me/icon.svg
   alt: Root-Me Logo
 ---
 
-A write-up for the **ELF x86 - 0 protection** challenge from [Root-Me](https://www.root-me.org/en/Challenges/Cracking/ELF-x86-0-protection) (Cracking category).
+A write-up for the **ELF x86 - 0 protection** challenge from [Root-Me](https://www.root-me.org/en/Challenges/Cracking/ELF-x86-0-protection) (Reverse / Cracking category).
 
 ## ELF x86 - 0 protection
 

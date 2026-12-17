@@ -1,24 +1,30 @@
 # Predefined CTF categories displayed on the Categories page,
 # even before any write-up has been published in them.
-- name: App - Script
-  icon: fas fa-terminal
-- name: App - System
-  icon: fas fa-microchip
-- name: Cracking
-  icon: fas fa-unlock-alt
-- name: Cryptanalysis
+- name: Blockchain
+  icon: fas fa-link
+- name: Cryptography
   icon: fas fa-key
 - name: Forensic
-  icon: fas fa-bug
-- name: Programming
-  icon: fas fa-code
-- name: Realist
-  icon: fas fa-server
+  icon: fas fa-search
+- name: Hardware
+  icon: fas fa-microchip
+- name: Misc
+  icon: fas fa-brain
+- name: Mobile
+  icon: fas fa-mobile-alt
 - name: Network
   icon: fas fa-network-wired
+- name: OSINT
+  icon: fas fa-book-open
+- name: Programming
+  icon: fas fa-code
+- name: Pwn
+  icon: fas fa-skull
+- name: Reverse
+  icon: fas fa-cogs
 - name: Steganography
   icon: fas fa-eye-slash
-- name: Web - Client
+- name: System
   icon: fas fa-laptop-code
-- name: Web - Server
+- name: Web
   icon: fas fa-globe
