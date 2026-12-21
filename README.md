@@ -1,7 +1,7 @@
 # ZleiVv — CTF Write-ups
 
 [![Live Site](https://img.shields.io/badge/site-zleivv.github.io-blue?logo=githubpages)](https://zleivv.github.io)
-[![Write-ups](https://img.shields.io/badge/write--ups-37-success)](_posts/)
+[![Write-ups](https://img.shields.io/badge/write--ups-43-success)](_posts/)
 [![Cheatsheets](https://img.shields.io/badge/cheatsheets-18-orange)](_cheatsheets/)
 [![Theme](https://img.shields.io/badge/theme-Chirpy-informational?logo=jekyll)](https://github.com/cotes2020/jekyll-theme-chirpy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -27,40 +27,49 @@ The goal of this project is to keep a clean, searchable, and chronological archi
 
 ---
 
-## Published Write-ups (37)
+## Published Write-ups (43)
 
-All 37 published write-ups currently cover **Root-Me** challenges across 5 active categories:
+Currently **37 Root-Me** and **6 TryHackMe** write-ups across 7 active categories:
+
+### Realistic (3)
+- [TryHackMe — Blue](_posts/2026-12-21-thm-blue.md)
+- [TryHackMe — Ice](_posts/2026-12-21-thm-ice.md)
+- [TryHackMe — Simple CTF](_posts/2026-12-21-thm-simple-ctf.md)
 
 ### Reverse (3)
-- [ELF x86 - 0 protection](_posts/2026-12-15-root-me-elf-x86-0-protection.md)
-- [ELF x86 - Basic](_posts/2026-12-17-root-me-elf-x86-basic.md)
-- [PE x86 - 0 protection](_posts/2026-12-21-root-me-pe-x86-0-protection.md)
+- [Root-Me — ELF x86 - 0 protection](_posts/2026-12-15-root-me-elf-x86-0-protection.md)
+- [Root-Me — ELF x86 - Basic](_posts/2026-12-17-root-me-elf-x86-basic.md)
+- [Root-Me — PE x86 - 0 protection](_posts/2026-12-21-root-me-pe-x86-0-protection.md)
 
-### Cryptography (7)
-- [Encoding - ASCII](_posts/2026-12-21-root-me-encoding-ascii.md)
-- [Encoding - UU](_posts/2026-12-21-root-me-encoding-uu.md)
-- [Hash - LM](_posts/2026-12-21-root-me-hash-lm.md)
-- [Hash - Message Digest 5](_posts/2026-12-21-root-me-hash-md5.md)
-- [Hash - NT](_posts/2026-12-21-root-me-hash-nt.md)
-- [Hash - SHA-2](_posts/2026-12-21-root-me-hash-sha2.md)
-- [Shift cipher](_posts/2026-12-21-root-me-shift-cipher.md)
+### Cryptography (8)
+- [Root-Me — Encoding - ASCII](_posts/2026-12-21-root-me-encoding-ascii.md)
+- [Root-Me — Encoding - UU](_posts/2026-12-21-root-me-encoding-uu.md)
+- [Root-Me — Hash - LM](_posts/2026-12-21-root-me-hash-lm.md)
+- [Root-Me — Hash - Message Digest 5](_posts/2026-12-21-root-me-hash-md5.md)
+- [Root-Me — Hash - NT](_posts/2026-12-21-root-me-hash-nt.md)
+- [Root-Me — Hash - SHA-2](_posts/2026-12-21-root-me-hash-sha2.md)
+- [Root-Me — Shift cipher](_posts/2026-12-21-root-me-shift-cipher.md)
+- [TryHackMe — Crack the hash](_posts/2026-12-21-thm-crack-the-hash.md)
 
 ### Network (7)
-- [FTP - authentication](_posts/2026-12-21-root-me-ftp-authentication.md)
-- [TELNET - authentication](_posts/2026-12-21-root-me-telnet-authentication.md)
-- [ETHERNET - frame](_posts/2026-12-21-root-me-ethernet-frame.md)
-- [Twitter authentication](_posts/2026-12-21-root-me-twitter-authentication.md)
-- [Bluetooth - Unknown file](_posts/2026-12-21-root-me-bluetooth-unknown-file.md)
-- [CISCO - password](_posts/2026-12-21-root-me-cisco-password.md)
-- [IP - Time To Live](_posts/2026-12-21-root-me-ip-ttl.md)
+- [Root-Me — FTP - authentication](_posts/2026-12-21-root-me-ftp-authentication.md)
+- [Root-Me — TELNET - authentication](_posts/2026-12-21-root-me-telnet-authentication.md)
+- [Root-Me — ETHERNET - frame](_posts/2026-12-21-root-me-ethernet-frame.md)
+- [Root-Me — Twitter authentication](_posts/2026-12-21-root-me-twitter-authentication.md)
+- [Root-Me — Bluetooth - Unknown file](_posts/2026-12-21-root-me-bluetooth-unknown-file.md)
+- [Root-Me — CISCO - password](_posts/2026-12-21-root-me-cisco-password.md)
+- [Root-Me — IP - Time To Live](_posts/2026-12-21-root-me-ip-ttl.md)
+
+### OSINT (1)
+- [TryHackMe — Geolocating Images](_posts/2026-12-21-thm-geolocating-images.md)
 
 ### Steganography (3)
-- [EXIF - Metadata](_posts/2026-12-21-root-me-exif-metadata.md)
-- [Dot and next line](_posts/2026-12-21-root-me-dot-and-next-line.md)
-- [Steganomobile](_posts/2026-12-21-root-me-steganomobile.md)
+- [Root-Me — EXIF - Metadata](_posts/2026-12-21-root-me-exif-metadata.md)
+- [Root-Me — Dot and next line](_posts/2026-12-21-root-me-dot-and-next-line.md)
+- [Root-Me — Steganomobile](_posts/2026-12-21-root-me-steganomobile.md)
 
-### Web (17)
-- *Web - Client (9)*:
+### Web (18)
+- *Root-Me — Web - Client (9)*:
   - [HTML - disabled buttons](_posts/2026-12-21-root-me-html-disabled-buttons.md)
   - [Javascript - Authentication](_posts/2026-12-21-root-me-javascript-authentication.md)
   - [Javascript - Source](_posts/2026-12-21-root-me-javascript-source.md)
@@ -70,7 +79,7 @@ All 37 published write-ups currently cover **Root-Me** challenges across 5 activ
   - [Javascript - Native code](_posts/2026-12-21-root-me-javascript-native-code.md)
   - [Javascript - Webpack](_posts/2026-12-21-root-me-javascript-webpack.md)
   - [Javascript - Obfuscation 3](_posts/2026-12-21-root-me-javascript-obfuscation-3.md)
-- *Web - Server (8)*:
+- *Root-Me — Web - Server (8)*:
   - [HTML - Source code](_posts/2026-12-21-root-me-html-source-code.md)
   - [HTTP - IP restriction bypass](_posts/2026-12-21-root-me-http-ip-restriction-bypass.md)
   - [HTTP - Open redirect](_posts/2026-12-21-root-me-http-open-redirect.md)
@@ -79,6 +88,8 @@ All 37 published write-ups currently cover **Root-Me** challenges across 5 activ
   - [HTTP - Directory indexing](_posts/2026-12-21-root-me-http-directory-indexing.md)
   - [HTTP - POST](_posts/2026-12-21-root-me-http-post.md)
   - [SQL injection - Authentication](_posts/2026-12-21-root-me-sql-injection-authentication.md)
+- *TryHackMe (1)*:
+  - [Light](_posts/2026-12-21-thm-light.md)
 
 ---
 
@@ -90,7 +101,7 @@ The site is organized into six main sections in the left sidebar, along with glo
 The landing page displays the **latest activity** — newly published write-ups in reverse chronological order so recent additions are immediately accessible.
 
 ### Categories
-Write-ups are grouped into **12 predefined CTF categories**:
+Write-ups are grouped into **13 predefined CTF categories**:
 
 | Category | Description |
 | :--- | :--- |
@@ -102,12 +113,13 @@ Write-ups are grouped into **12 predefined CTF categories**:
 | **OSINT** | Open-source intelligence, geolocation, and public data investigation |
 | **Programming** | Algorithmic and automation challenges requiring code |
 | **Pwn** | Binary exploitation, memory corruption, and low-level exploitation |
+| **Realistic** | Full end-to-end Boot2Root machines and multi-step lab scenarios (TryHackMe, HTB) |
 | **Reverse** | Reverse engineering, cracking, binary analysis, and patching |
 | **Steganography** | Hidden data in images, audio, documents, and other media |
 | **System** | Linux/Windows administration, privileges, and system security |
 | **Web** | Client-side and server-side web vulnerabilities (XSS, SQLi, SSRF, etc.) |
 
-> All 12 categories are always displayed on the **Categories** page — even when they currently contain `0 posts`. Once a write-up is published in a category, it automatically turns into a clickable link with an updated post count and optional sub-categories (such as `Root-Me`, `Hack The Box`, `TryHackMe`).
+> All 13 categories are always displayed on the **Categories** page — even when they currently contain `0 posts`. Once a write-up is published in a category, it automatically turns into a clickable link with an updated post count and scoped platform sub-categories (such as `Root-Me`, `TryHackMe`, `Hack The Box`).
 
 ### Tags
 While categories define the broad domain of a challenge, **Tags** provide fine-grained technical labels (for example: `root-me`, `linux`, `network`, `wireshark`, `pcap`, `elf`, `pe`, `x86`, `strings`, `javascript`, `sqli`, `http`, `hashcat`, etc.). They are displayed at the bottom of each write-up and make it easy to filter related posts across categories.
@@ -150,7 +162,7 @@ Currently left empty / work in progress.
 ├── _cheatsheets/                    # Dedicated Markdown cheatsheet pages (18 tools)
 ├── _config.yml                      # Site metadata, collections (tabs, cheatsheets), and theme settings
 ├── _data/
-│   ├── categories.yml               # Predefined list of the 12 English CTF categories and icons
+│   ├── categories.yml               # Predefined list of the 13 English CTF categories and icons
 │   ├── contact.yml                  # Sidebar social/contact icon links (GitHub, X, HTB, Root-Me)
 │   ├── locales/en.yml               # English UI & browser tab labels (including Cheatsheets)
 │   └── share.yml                    # Share buttons configuration for posts
