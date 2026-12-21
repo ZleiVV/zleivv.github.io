@@ -8,15 +8,17 @@ order: 12
 
 [← Back to Cheatsheets](/cheatsheets/)
 
-## Read File Metadata (ExifTool)
+## Read File Metadata & GPS Coordinates (ExifTool)
 
-Check comments, author fields, GPS coordinates, or custom tags in images and PDFs:
+Check comments, author fields, PNG `eXIf` chunks, and extract decimal GPS coordinates directly (`-n`):
 
 ```text
-$ exiftool photo.jpg
-File Name                       : photo.jpg
-Camera Model Name               : Canon EOS
-Comment                         : FLAG{always_check_exif}
+$ exiftool -a ch1.png
+Image Description               : ...
+GPS Position                    : 43 deg 17' 56.27" N, 5 deg 22' 49.38" E
+
+$ exiftool -n -p '$GPSLatitude, $GPSLongitude' ch1.png
+43.2989640793278, 5.38038253781111
 ```
 
 ## Inspect Hidden Data Info (Steghide)

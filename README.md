@@ -2,7 +2,7 @@
 
 [![Live Site](https://img.shields.io/badge/site-zleivv.github.io-blue?logo=githubpages)](https://zleivv.github.io)
 [![Write-ups](https://img.shields.io/badge/write--ups-37-success)](_posts/)
-[![Cheatsheets](https://img.shields.io/badge/cheatsheets-14-orange)](_cheatsheets/)
+[![Cheatsheets](https://img.shields.io/badge/cheatsheets-18-orange)](_cheatsheets/)
 [![Theme](https://img.shields.io/badge/theme-Chirpy-informational?logo=jekyll)](https://github.com/cotes2020/jekyll-theme-chirpy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -116,15 +116,16 @@ While categories define the broad domain of a challenge, **Tags** provide fine-g
 A chronological **timeline** listing every write-up organized by year and publication date.
 
 ### Cheatsheets
-An index page (`/cheatsheets/`) with quick search and domain filters (`Network`, `Web`, `Reverse & Pwn`, `Cryptography`, `Forensic & Stego`, `System`) linking to **one dedicated Markdown page per tool** (`/cheatsheets/<tool>/`).
+An index page (`/cheatsheets/`) with quick search and domain filters (`Network`, `Web`, `Reverse & Pwn`, `Cryptography`, `Forensic & Stego`, `System`, `Scripting`) linking to **one dedicated Markdown page per tool** (`/cheatsheets/<tool>/`).
 
 Each tool page provides expanded CLI commands inside plain ```` ```text ```` blocks paired with a concise **preview of the expected output**:
 - **Network**: `Nmap`, `Wireshark / tshark`, `Netcat / Socat`
-- **Web**: `ffuf / Gobuster`, `curl`
-- **Reverse & Pwn**: `file / strings / checksec`, `objdump / readelf / ltrace / strace`, `GDB / pwndbg`
+- **Web**: `ffuf / Gobuster`, `curl`, `Browser DevTools & JS Deobfuscation`, `SQL Injection — Basics & Auth`
+- **Reverse & Pwn**: `file / strings / checksec`, `objdump / readelf / ltrace / strace`, `GDB / pwndbg`, `Radare2 (r2)`
 - **Cryptography**: `Hashcat & John the Ripper`, `OpenSSL & Encoding`
 - **Forensic & Stego**: `Binwalk / Foremost`, `ExifTool / Steghide / zsteg`, `Volatility 3`
 - **System**: `Linux System Inspection`
+- **Scripting**: `Python CTF One-Liners`
 
 ### About
 Currently left empty / work in progress.
@@ -135,6 +136,7 @@ Currently left empty / work in progress.
 
 - **Dark / Light / System mode**: full theme switcher in the bottom-left sidebar dropdown (Chirpy v7.6+)
 - **Custom CTF sidebar branding**: official Hack The Box cube SVG and official Root-Me skull SVG links
+- **Scoped subcategory archives**: custom Jekyll generator creating `/categories/<category>/<platform>/` pages with exact per-category counts and hierarchical breadcrumbs
 - **Theme-aware UI**: custom contrast styling so categories and cheatsheets remain clearly readable in both light and dark modes
 - **Full-text search**: built-in client-side search bar across write-ups
 - **Responsive layout**: designed for both desktop and mobile reading
@@ -145,7 +147,7 @@ Currently left empty / work in progress.
 
 ```text
 .
-├── _cheatsheets/                    # Dedicated Markdown cheatsheet pages (one file per tool)
+├── _cheatsheets/                    # Dedicated Markdown cheatsheet pages (18 tools)
 ├── _config.yml                      # Site metadata, collections (tabs, cheatsheets), and theme settings
 ├── _data/
 │   ├── categories.yml               # Predefined list of the 12 English CTF categories and icons
@@ -154,10 +156,14 @@ Currently left empty / work in progress.
 │   └── share.yml                    # Share buttons configuration for posts
 ├── _includes/
 │   ├── icons/                       # Custom inline SVG logos (hackthebox.svg, rootme.svg)
-│   └── sidebar.html                 # Customized Chirpy sidebar rendering custom SVG icons
+│   ├── sidebar.html                 # Customized Chirpy sidebar rendering custom SVG icons
+│   └── topbar.html                  # Customized Chirpy topbar with scoped subcategory breadcrumbs
 ├── _layouts/
-│   ├── categories.html              # Custom Chirpy layout displaying empty predefined categories cleanly
+│   ├── categories.html              # Custom Chirpy layout displaying empty predefined categories & scoped counts
 │   └── cheatsheets.html             # Cheatsheets card-grid index layout with search and domain filters
+├── _plugins/
+│   ├── posts-lastmod-hook.rb        # Chirpy Git last-modified hook
+│   └── subcategory-pages.rb         # Generates filtered /categories/<parent>/<platform>/ pages
 ├── _posts/                          # Published CTF write-ups (YYYY-MM-DD-platform-challenge.md)
 ├── _tabs/                           # Sidebar navigation pages (categories, tags, archives, cheatsheets, about)
 ├── _templates/

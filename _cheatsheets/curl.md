@@ -84,3 +84,43 @@ $ curl -s -c cookies.txt -d "user=guest&pass=guest" http://target.local/login
 $ curl -s -b cookies.txt http://target.local/profile
 Logged in as: guest
 ```
+
+## Override `User-Agent` Header
+
+Send a custom `User-Agent` string using `-A`:
+
+```text
+$ curl -s -A "admin" http://target.local/admin
+Access granted!
+```
+
+## HTTP Basic Authentication (`-u`)
+
+Authenticate directly against `401 Unauthorized` Basic Auth endpoints:
+
+```text
+$ curl -s -u admin:admin http://target.local/protected/
+Welcome to the administration panel!
+```
+
+## URL-Encoded Form Data (`--data-urlencode`)
+
+Safely encode quotes, spaces, and special characters in POST parameters:
+
+```text
+$ curl -s -X POST http://target.local/login \
+  --data-urlencode "username=admin' -- " \
+  --data-urlencode "password=test"
+Logged in as admin
+```
+
+## Inspect Redirect Responses Without Following (`-i`)
+
+Check `302 Found` headers and response body without `-L`:
+
+```text
+$ curl -i -s "http://target.local/redirect?url=https://example.com&h=<md5>"
+HTTP/1.1 302 Found
+Location: https://example.com
+...
+```

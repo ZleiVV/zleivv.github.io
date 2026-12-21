@@ -38,13 +38,38 @@ $ echo 'SYNT{ebg13}' | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 FLAG{rot13}
 ```
 
-## Compute File Hashes
+## UUdecode (`uudecode`)
 
-Generate MD5, SHA-1, or SHA-256 checksums:
+Decode legacy Unix-to-Unix (`begin 644 ... end`) encoded blocks to stdout (`-o -`):
 
 ```text
+$ uudecode -o - ch1.txt
+Very simple ;)
+PASS = ULTRASIMPLE
+```
+
+## Compute String & File Hashes (`md5sum`, `sha1sum`, `sha256sum`)
+
+Always use `printf` (no trailing newline!) when hashing literal strings:
+
+```text
+$ printf "weak" | md5sum
+7ecc19e1a0be36ba2c6f05d06b5d3058  -
+
+$ printf "4dM1n" | sha1sum
+a7c9d5a37201c08c5b7b156173bea5ec2063edf9  -
+
 $ sha256sum challenge.bin
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  challenge.bin
+```
+
+## Verify Cisco Type 5 / Linux `$1$` md5crypt Hashes
+
+Recompute an MD5-crypt hash with a known salt to verify a candidate password instantly:
+
+```text
+$ openssl passwd -1 -salt p8Y6 "6sK0_enable"
+$1$p8Y6$MCdRLBzuGlfOs9S.hXOp0.
 ```
 
 ## Inspect an RSA Public Key

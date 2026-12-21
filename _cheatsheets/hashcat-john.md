@@ -21,12 +21,33 @@ $ hashid '5d41402abc4b2a76b9719d911017c592'
 
 ## Hashcat — Dictionary Mode (`-a 0`)
 
-Common hash modes: `0` (MD5), `100` (SHA-1), `1400` (SHA-256), `1800` (sha512crypt), `3200` (bcrypt):
+Common hash modes: `0` (MD5), `100` (SHA-1), `500` (md5crypt / Cisco Type 5), `1000` (NTLM / NT), `1400` (SHA-256), `1800` (sha512crypt), `3000` (LM), `3200` (bcrypt):
 
 ```text
 $ hashcat -m 0 -a 0 hashes.txt /usr/share/wordlists/rockyou.txt
 5d41402abc4b2a76b9719d911017c592:hello
 Status...........: Cracked
+```
+
+## Hashcat — Windows LM (`-m 3000`) & NT (`-m 1000`)
+
+In `LM:NT` dumps, `aad3b435b51404ee` is the empty 7-char LM half (meaning password length <= 7 if it appears in the second half):
+
+```text
+$ hashcat -m 3000 -a 0 lm.hash /usr/share/wordlists/rockyou.txt
+d3bf255c530633b9aad3b435b51404ee:ADMIN!!
+
+$ hashcat -m 1000 -a 0 nt.hash /usr/share/wordlists/rockyou.txt
+b4f79698831d92b61f886438e36c0c52:iloveyou99!
+```
+
+## Hashcat — Cisco IOS Type 5 / md5crypt (`-m 500`)
+
+Audit `$1$<salt>$<hash>` digests from Cisco configs or Linux `/etc/shadow`:
+
+```text
+$ hashcat -m 500 -a 0 cisco.hash wordlist.txt
+$1$p8Y6$MCdRLBzuGlfOs9S.hXOp0.:6sK0_enable
 ```
 
 ## Hashcat — Show Cracked Passwords

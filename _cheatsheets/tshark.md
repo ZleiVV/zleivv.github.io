@@ -98,3 +98,44 @@ Quickly locate frames containing a string like `flag` or `password`:
 $ tshark -r capture.pcap -Y 'frame contains "flag"'
  42  12.401120 10.0.0.5 -> 10.0.0.1 HTTP GET /flag.txt HTTP/1.1
 ```
+
+## Extract HTTP Basic Auth Headers
+
+Pull `Authorization: Basic` credentials straight out of captured HTTP traffic:
+
+```text
+$ tshark -r capture.pcap -Y http.authorization -T fields -e http.authorization
+Basic dXNlcm5hbWU6cGFzc3dvcmQ=
+```
+
+## Inspect IPv4 TTL & ICMP Types (Traceroute)
+
+Track `ip.ttl` alongside ICMP type (`8` = Echo Request, `11` = TTL Exceeded, `0` = Echo Reply):
+
+```text
+$ tshark -r capture.pcap -Y icmp -T fields -e frame.number -e ip.ttl -e icmp.type
+68  12  8
+69  64  11
+71  13  8
+72  64  0
+```
+
+## Parse Bluetooth HCI Logs (BTSnoop)
+
+Extract remote device MAC (`BD_ADDR`) and name from Bluetooth HCI `Remote Name Request Complete` events (`0x07`):
+
+```text
+$ tshark -r capture.bin -Y "bthci_evt.code == 0x07" -V
+BD_ADDR: SamsungE_b9:4f:c6 (0c:b3:19:b9:4f:c6)
+Remote Name: GT-S7390G
+```
+
+## Convert a Raw Hex Frame Dump to PCAP (`text2pcap`)
+
+Turn a text hexdump of an Ethernet frame into a `.pcap` readable by Wireshark and `tshark`:
+
+```text
+$ text2pcap frame.txt frame.pcap
+Wrote packet of 342 bytes.
+$ tshark -r frame.pcap -V | grep -i -A 2 "Authorization"
+```
