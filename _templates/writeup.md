@@ -37,6 +37,14 @@ $ tshark -r challenge.pcap -Y ftp
 
 Describe what you observed and how it leads to the answer.
 
+## Alternative Solutions
+
+- **Method 2 (CLI / Python / DevTools)**: Briefly document another way to solve the challenge.
+
+## Key Takeaways
+
+- Summarize the underlying vulnerability, protocol behavior, or defensive fix.
+
 ## Flag
 
 > `FLAG{example_flag}`
