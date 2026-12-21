@@ -4,7 +4,7 @@ title: "[Root-Me] Network - Challenge Name"
 date: 2026-12-15 12:00:00 +0100
 categories: [Network, Root-Me]
 # Categories (exact names): Cryptography, Forensic, Hardware, Misc, Network,
-# OSINT, Programming, Pwn, Reverse, Steganography, System, Web
+# OSINT, Programming, Pwn, Realistic, Reverse, Steganography, System, Web
 # Second value (platform group): Root-Me, Hack The Box, TryHackMe, or CTF name
 tags: [root-me, network, wireshark, pcap]
 image:

@@ -16,6 +16,8 @@
   icon: fas fa-code
 - name: Pwn
   icon: fas fa-skull
+- name: Realistic
+  icon: fas fa-server
 - name: Reverse
   icon: fas fa-cogs
 - name: Steganography
