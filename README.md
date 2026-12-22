@@ -1,8 +1,8 @@
 # ZleiVv — CTF Write-ups
 
 [![Live Site](https://img.shields.io/badge/site-zleivv.github.io-blue?logo=githubpages)](https://zleivv.github.io)
-[![Write-ups](https://img.shields.io/badge/write--ups-43-success)](_posts/)
-[![Cheatsheets](https://img.shields.io/badge/cheatsheets-18-orange)](_cheatsheets/)
+[![Write-ups](https://img.shields.io/badge/write--ups-44-success)](_posts/)
+[![Cheatsheets](https://img.shields.io/badge/cheatsheets-21-orange)](_cheatsheets/)
 [![Theme](https://img.shields.io/badge/theme-Chirpy-informational?logo=jekyll)](https://github.com/cotes2020/jekyll-theme-chirpy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -27,13 +27,14 @@ The goal of this project is to keep a clean, searchable, and chronological archi
 
 ---
 
-## Published Write-ups (43)
+## Published Write-ups (44)
 
-Currently **37 Root-Me** and **6 TryHackMe** write-ups across 7 active categories:
+Currently **37 Root-Me** and **7 TryHackMe** write-ups across 7 active categories:
 
-### Realistic (3)
+### Realistic (4)
 - [TryHackMe — Blue](_posts/2026-12-21-thm-blue.md)
 - [TryHackMe — Ice](_posts/2026-12-21-thm-ice.md)
+- [TryHackMe — RootMe](_posts/2026-12-22-thm-rootme.md)
 - [TryHackMe — Simple CTF](_posts/2026-12-21-thm-simple-ctf.md)
 
 ### Reverse (3)
@@ -131,9 +132,9 @@ A chronological **timeline** listing every write-up organized by year and public
 An index page (`/cheatsheets/`) with quick search and domain filters (`Network`, `Web`, `Reverse & Pwn`, `Cryptography`, `Forensic & Stego`, `System`, `Scripting`) linking to **one dedicated Markdown page per tool** (`/cheatsheets/<tool>/`).
 
 Each tool page provides expanded CLI commands inside plain ```` ```text ```` blocks paired with a concise **preview of the expected output**:
-- **Network**: `Nmap`, `Wireshark / tshark`, `Netcat / Socat`
-- **Web**: `ffuf / Gobuster`, `curl`, `Browser DevTools & JS Deobfuscation`, `SQL Injection — Basics & Auth`
-- **Reverse & Pwn**: `file / strings / checksec`, `objdump / readelf / ltrace / strace`, `GDB / pwndbg`, `Radare2 (r2)`
+- **Network**: `Nmap`, `Wireshark / tshark`, `Netcat / Socat`, `Hydra`
+- **Web**: `ffuf / Gobuster`, `curl`, `Browser DevTools & JS Deobfuscation`, `SQL Injection — Basics & Auth`, `sqlmap`
+- **Reverse & Pwn**: `file / strings / checksec`, `objdump / readelf / ltrace / strace`, `GDB / pwndbg`, `Radare2 (r2)`, `Metasploit (msfconsole)`
 - **Cryptography**: `Hashcat & John the Ripper`, `OpenSSL & Encoding`
 - **Forensic & Stego**: `Binwalk / Foremost`, `ExifTool / Steghide / zsteg`, `Volatility 3`
 - **System**: `Linux System Inspection`
@@ -159,7 +160,7 @@ Currently left empty / work in progress.
 
 ```text
 .
-├── _cheatsheets/                    # Dedicated Markdown cheatsheet pages (18 tools)
+├── _cheatsheets/                    # Dedicated Markdown cheatsheet pages (21 tools)
 ├── _config.yml                      # Site metadata, collections (tabs, cheatsheets), and theme settings
 ├── _data/
 │   ├── categories.yml               # Predefined list of the 13 English CTF categories and icons
