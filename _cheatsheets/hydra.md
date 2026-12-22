@@ -2,7 +2,7 @@
 title: Hydra
 domain: Network
 icon: fas fa-user-lock
-description: Overview, common flags, defensive detection, and TODO slots for authorized lab credential-auditing notes.
+description: Overview, common flags, and defensive detection for credential-auditing hygiene.
 order: 20
 ---
 
@@ -29,15 +29,6 @@ Supported services: ftp, http-get, http-post-form, ssh, smb, ...
 -s <port>     : Non-standard service port
 -vV           : Verbose output showing each attempt
 -f            : Exit after the first valid pair found
-```
-
-## Personal Lab Notes
-
-> **TODO:** Add your own authorized lab commands (e.g., TryHackMe *Hydra* room examples) here.
-{: .prompt-info }
-
-```text
-# TODO: Insert your own authorized lab commands here
 ```
 
 ## Defensive Remediation

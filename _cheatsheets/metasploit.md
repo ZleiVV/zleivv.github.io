@@ -2,7 +2,7 @@
 title: Metasploit (msfconsole)
 domain: Reverse & Pwn
 icon: fas fa-shield-alt
-description: Basic msfconsole navigation, module search, workspace management, and TODO slots for lab notes.
+description: Basic msfconsole navigation, module search, workspace management, and defensive detection tips.
 order: 19
 ---
 
@@ -51,15 +51,6 @@ List, inspect, or return to backgrounded lab sessions:
 ```text
 msf6 > sessions -l
 msf6 > sessions -i <ID>
-```
-
-## Personal Lab Notes
-
-> **TODO:** Add your own authorized lab commands (e.g., TryHackMe *Blue* / *Ice* notes) here.
-{: .prompt-info }
-
-```text
-# TODO: Insert your own lab notes & outputs here
 ```
 
 ## Defensive Detection Tips

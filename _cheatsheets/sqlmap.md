@@ -2,7 +2,7 @@
 title: sqlmap
 domain: Web
 icon: fas fa-database
-description: Overview, common CLI flags, defensive detection, and TODO slots for authorized lab notes.
+description: Overview, common CLI flags, and defensive remediation for SQL injection.
 order: 21
 ---
 
@@ -31,15 +31,6 @@ $ sqlmap -hh    # Extended help (all options)
 --columns       : Enumerate columns
 --dump          : Retrieve table entries
 --risk / --level: Adjust test depth (1-3 / 1-5)
-```
-
-## Personal Lab Notes
-
-> **TODO:** Add your own authorized lab commands (e.g., TryHackMe *SQLMAP* room notes) here.
-{: .prompt-info }
-
-```text
-# TODO: Insert your own authorized lab commands here
 ```
 
 ## Defensive Remediation

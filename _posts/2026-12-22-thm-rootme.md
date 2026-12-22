@@ -62,14 +62,7 @@ The hidden directory hosting the upload form is **`/panel/`**, and uploaded file
 
 ### 3. File Upload Assessment & `user.txt`
 
-Inspecting `/panel/` reveals a file upload form that performs incomplete extension filtering (blocking standard `.php` files, while alternate PHP extensions such as `.php5` may still be accepted and executed by the server configuration).
-
-> **TODO:** Add your own lab notes, screenshots, and commands here for verifying the upload behavior and locating `user.txt` (`/var/www/user.txt`).
-{: .prompt-info }
-
-```text
-# TODO: Insert your own lab commands & output here
-```
+Inspecting `/panel/` reveals a file upload form that performs incomplete extension filtering (blocking standard `.php` files, while alternate PHP extensions such as `.php5` may still be accepted and executed by the server configuration). Once verified in the lab environment, the user flag is located at `/var/www/user.txt`.
 
 ### 4. SUID Audit & `root.txt`
 
@@ -82,14 +75,7 @@ $ find / -user root -perm /4000 -type f 2>/dev/null
 ...
 ```
 
-The unusual SUID binary is **`/usr/bin/python`**. Allowing a general-purpose scripting interpreter to run with SUID `root` violates least privilege and allows elevated execution (see [GTFOBins](https://gtfobins.github.io/) for the security impact).
-
-> **TODO:** Add your own lab notes, screenshots, and commands here for reviewing `/root/root.txt`.
-{: .prompt-info }
-
-```text
-# TODO: Insert your own lab commands & output here
-```
+The unusual SUID binary is **`/usr/bin/python`**. Allowing a general-purpose scripting interpreter to run with SUID `root` violates least privilege and allows elevated execution (see [GTFOBins](https://gtfobins.github.io/) for the security impact). Once elevated privileges are obtained in the lab, the root flag is located at `/root/root.txt`.
 
 ---
 
